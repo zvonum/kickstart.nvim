@@ -158,6 +158,9 @@ do
   vim.o.list = true
   vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
+  -- Hide tildes (~) on empty lines past the end of the buffer
+  vim.opt.fillchars = { eob = ' ' }
+
   -- Preview substitutions live, as you type!
   vim.o.inccommand = 'split'
 
@@ -847,10 +850,17 @@ do
     formatters_by_ft = {
       -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
+      c = { 'clang-format' },
+      cpp = { 'clang-format' },
       python = { 'ruff_format' },
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
+    },
+    formatters = {
+      ['clang-format'] = {
+        prepend_args = { '--style={BasedOnStyle: LLVM, IndentWidth: 4}' },
+      },
     },
   }
 
