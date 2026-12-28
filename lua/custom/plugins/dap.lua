@@ -38,10 +38,10 @@ dap.listeners.after.event_initialized['dapui_config'] = dapui.open
 dap.listeners.before.event_terminated['dapui_config'] = dapui.close
 dap.listeners.before.event_exited['dapui_config'] = dapui.close
 
-dap.adapters.gdb = {
+dap.adapters.lldb = {
   type = 'executable',
-  command = 'gdb',
-  args = { '--interpreter=dap', '--eval-command', 'set print pretty on' },
+  command = 'lldb-dap',
+  name = 'lldb',
 }
 
 local last_program = nil
@@ -83,11 +83,11 @@ end
 dap.configurations.c = {
   {
     name = 'Launch',
-    type = 'gdb',
+    type = 'lldb',
     request = 'launch',
     program = find_executable,
     cwd = '${workspaceFolder}',
-    stopAtBeginningOfMainSubprogram = false,
+    stopOnEntry = false,
   },
 }
 
