@@ -91,6 +91,8 @@ dap.configurations.c = {
   },
 }
 
+dap.configurations.cpp = dap.configurations.c
+
 vim.keymap.set('n', '<leader>db', dap.toggle_breakpoint, { desc = 'Debug: Toggle breakpoint' })
 vim.keymap.set('n', '<leader>du', dapui.toggle, { desc = 'Debug: Toggle UI' })
 vim.keymap.set('n', '<leader>dE', function()
